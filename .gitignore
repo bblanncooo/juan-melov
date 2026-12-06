@@ -1,0 +1,5 @@
+fotos/yt/
+fotos/*_recorte.png
+!fotos/juan_recorte2.png
+captura_*.png
+.DS_Store

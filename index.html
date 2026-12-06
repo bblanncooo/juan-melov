@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Juan Melov · DJ y saxo en directo</title>
+<meta name="description" content="Juan Melov, DJ y saxofonista. Sesiones con saxo en directo para bodas, eventos y fiestas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;600;900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --noche:#061215; --noche2:#0b1f23; --turquesa:#19c3b8; --turquesa2:#7ff3ea;
+  --magenta:#d63cff; --ambar:#ffb547; --crema:#eef6f4; --gris:#8fa9a6;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --texto:"Instrument Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--crema);font-family:var(--texto);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--turquesa2);outline-offset:3px}
+
+/* ---------- barra ---------- */
+.barra{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);transition:background .4s,backdrop-filter .4s}
+.barra.solida{background:rgba(6,18,21,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:.04em;text-decoration:none;line-height:1}
+.logo b{color:var(--turquesa);font-weight:900}
+.barra nav{display:flex;gap:28px;align-items:center;font-size:15px}
+.barra nav a{text-decoration:none;opacity:.8;transition:opacity .2s}
+.barra nav a:hover{opacity:1}
+.boton{display:inline-flex;align-items:center;gap:10px;background:var(--turquesa);color:#032;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 15px var(--texto);transition:transform .2s,box-shadow .2s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--turquesa)}
+.boton.fantasma{background:transparent;color:var(--crema);border:1px solid rgba(238,246,244,.3)}
+@media (max-width:760px){.barra nav a:not(.boton){display:none}}
+
+/* ---------- 1. portada: palabra entre capas ---------- */
+.portada{position:relative;height:200vh}
+.portada .fijo{position:sticky;top:0;height:100vh;overflow:hidden}
+.capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.capa.fondo{filter:blur(22px) brightness(.38) saturate(1.3) hue-rotate(-12deg);transform:scale(1.15)}
+.tinte{position:absolute;inset:0;background:radial-gradient(80% 70% at 70% 40%,transparent 0,rgba(6,18,21,.55) 70%),linear-gradient(180deg,rgba(25,195,184,.18),rgba(214,60,255,.12) 60%,var(--noche) 100%)}
+.palabra{position:absolute;left:clamp(14px,3vw,48px);top:13vh;transform-origin:left top;text-align:left;font-family:var(--display);font-weight:900;font-size:min(27vw,52vh);line-height:.8;letter-spacing:-.01em;color:transparent;background:linear-gradient(180deg,#fff 20%,var(--turquesa2) 75%,var(--turquesa));-webkit-background-clip:text;background-clip:text;user-select:none;will-change:transform}
+.frente{position:absolute;right:clamp(0px,4vw,80px);bottom:0;height:min(96vh,118vw);width:auto;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));transform-origin:bottom center;will-change:transform}
+.portada .texto{position:absolute;left:clamp(18px,5vw,64px);bottom:clamp(28px,8vh,80px);max-width:440px;z-index:3}
+.etiqueta{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--turquesa2);font-weight:600}
+.portada h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.4vw,58px);line-height:1;margin:12px 0 16px;text-wrap:balance}
+.portada p{color:#cfe3e0;max-width:38ch}
+.portada .acciones{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.baja{position:absolute;right:clamp(18px,5vw,64px);bottom:40px;z-index:3;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);display:flex;align-items:center;gap:10px}
+.baja i{display:block;width:1px;height:46px;background:linear-gradient(var(--turquesa),transparent);animation:gota 1.8s infinite}
+@keyframes gota{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:760px){
+  .palabra{top:11vh;font-size:31vw}
+  .frente{height:55vh;right:-6vw;bottom:auto;top:15vh}
+  .portada .texto{right:18px;z-index:4}
+  .portada .texto::before{content:"";position:absolute;inset:30px -18px -30px -18px;background:linear-gradient(transparent,rgba(6,18,21,.85) 45%,var(--noche));z-index:-1}.portada .texto h1,.portada .texto .etiqueta{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .baja{display:none}
+}
+
+/* ---------- 3. recorrido horizontal ---------- */
+.recorrido{position:relative;height:420vh}
+.recorrido .fijo{position:sticky;top:0;height:100vh;overflow:hidden}
+.pista{display:flex;height:100%;will-change:transform}
+.panel{flex:0 0 100vw;height:100%;position:relative;display:grid;place-items:center}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,21,.92) 0,rgba(6,18,21,.35) 55%,rgba(6,18,21,.1))}
+.panel .caja{position:relative;z-index:2;width:min(1100px,90vw);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.panel.ver .caja{opacity:1;transform:none}
+.panel h3{font-family:var(--display);font-weight:900;font-size:clamp(64px,10vw,150px);line-height:.85;text-transform:uppercase}
+.panel h3 em{font-style:normal;color:var(--turquesa)}
+.panel p{max-width:38ch;margin-top:18px;color:#d4e6e3;font-size:18px}
+.recorrido .linea{position:absolute;left:clamp(18px,5vw,64px);right:clamp(18px,5vw,64px);bottom:36px;height:2px;background:rgba(238,246,244,.15);z-index:5}
+.recorrido .linea i{display:block;height:100%;width:0;background:var(--turquesa)}
+.recorrido .puntos{position:absolute;right:clamp(18px,5vw,64px);bottom:52px;z-index:5;font-size:13px;color:var(--gris);font-variant-numeric:tabular-nums}
+
+/* ---------- 4. cabina con zoom ---------- */
+.cabina{padding:140px clamp(18px,5vw,64px);display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(32px,6vw,90px);align-items:center;max-width:1240px;margin:0 auto}
+.cabina h2,.galeria h2,.fechas h2{font-family:var(--display);font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.9;text-transform:uppercase;text-wrap:balance}
+.cabina .lead{color:#c8dcd9;margin:18px 0 0;max-width:42ch}
+.marco{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;max-height:78vh;justify-self:center;width:100%;box-shadow:0 40px 90px -30px rgba(214,60,255,.45)}
+.marco .zoom{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.marco .zoom img{width:100%;height:100%;object-fit:cover}
+.punto{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:rgba(25,195,184,.25);cursor:pointer;display:grid;place-items:center;z-index:3;transition:opacity .3s}
+.punto::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--turquesa2);box-shadow:0 0 0 0 rgba(127,243,234,.7);animation:latido 1.8s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 18px rgba(127,243,234,0)}100%{box-shadow:0 0 0 0 rgba(127,243,234,0)}}
+.punto span{position:absolute;left:52px;white-space:nowrap;background:rgba(6,18,21,.8);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.marco.dentro .punto{opacity:0;pointer-events:none}
+.interior{position:absolute;inset:0;z-index:4;background:linear-gradient(160deg,#0d2a2e,#170b22);opacity:0;pointer-events:none;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.interior.ver{opacity:1;pointer-events:auto}
+.volver{position:absolute;top:18px;left:18px;background:rgba(238,246,244,.12);color:var(--crema);border:0;border-radius:999px;padding:10px 16px;font:600 14px var(--texto);cursor:pointer}
+.disco{width:62%;aspect-ratio:1;margin:0 auto 26px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1b1b1b 2px 4px);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.disco img{position:absolute;inset:30%;width:40%;height:40%;border-radius:50%;object-fit:cover}
+.disco.gira{animation:gira 6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.interior h4{font-family:var(--display);font-size:38px;font-weight:900;line-height:.95;text-transform:uppercase}
+.interior p{color:var(--gris);font-size:15px;margin:6px 0 16px}
+.lista{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lista li{border:1px solid rgba(238,246,244,.2);border-radius:999px;padding:6px 14px;font-size:14px}
+@media (max-width:860px){.cabina{grid-template-columns:1fr}.marco{max-width:420px}}
+
+/* ---------- 5. galería que gira ---------- */
+.galeria{padding:120px 0 160px;text-align:center;overflow:hidden}
+.galeria .lead{color:var(--gris);margin-top:12px}
+.escena{position:relative;z-index:2;perspective:1400px;height:min(62vh,520px);margin-top:50px;display:grid;place-items:center}
+.carrusel{position:relative;width:min(34vw,240px);aspect-ratio:3/4;transform-style:preserve-3d;animation:orbita 38s linear infinite}
+.escena:hover .carrusel{animation-play-state:paused}
+@keyframes orbita{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
+.carta{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.carta img{width:100%;height:100%;object-fit:cover}
+.carta::after{content:"";position:absolute;inset:0;border-radius:16px;border:1px solid rgba(127,243,234,.25)}
+.suelo{position:relative;z-index:1;height:200px;margin-top:-70px;background:linear-gradient(transparent,var(--noche)),repeating-linear-gradient(90deg,rgba(25,195,184,.22) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(25,195,184,.22) 0 1px,transparent 1px 60px);transform:perspective(400px) rotateX(62deg);transform-origin:top;pointer-events:none}
+
+/* ---------- 6. dónde ---------- */
+.fechas{max-width:1100px;margin:0 auto;padding:40px clamp(18px,5vw,64px) 120px}
+.filas{margin-top:40px;border-top:1px solid rgba(238,246,244,.14)}
+.fila{display:grid;grid-template-columns:minmax(140px,1fr) 2fr auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(238,246,244,.14);transition:background .3s,padding .3s}
+.fila:hover{background:linear-gradient(90deg,rgba(25,195,184,.08),transparent);padding-left:14px}
+.fila .cuando{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--turquesa2);font-weight:600}
+.fila .que{font-family:var(--display);font-size:clamp(26px,3vw,38px);font-weight:600;line-height:1}
+.fila .que small{display:block;font-family:var(--texto);font-size:15px;color:var(--gris);font-weight:400;margin-top:6px}
+.chip{font-size:13px;border:1px solid rgba(238,246,244,.25);padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media (max-width:640px){.fila{grid-template-columns:1fr}.chip{justify-self:start}}
+
+/* ---------- 7. contratar con reflejo ---------- */
+.contratar{position:relative;padding:120px clamp(18px,5vw,64px) 0;text-align:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 100%,rgba(25,195,184,.18),transparent 70%)}
+.contratar .etiqueta{display:block}
+.nombre{font-family:var(--display);font-weight:900;font-size:clamp(84px,17vw,280px);line-height:.85;letter-spacing:-.01em;margin-top:18px;background:linear-gradient(180deg,#fff,var(--turquesa2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.reflejo{transform:scaleY(-1);opacity:.35;filter:blur(2px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);margin-top:-.04em;animation:ondas 6s ease-in-out infinite}
+@keyframes ondas{50%{transform:scaleY(-1) skewX(-1.5deg) translateX(4px)}}
+.contratar .acciones{position:relative;z-index:2;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:-6vw}
+.contratar .lead{color:#c8dcd9;max-width:46ch;margin:16px auto 0}
+footer{padding:60px clamp(18px,5vw,64px) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--gris)}
+
+/* ---------- cinta ---------- */
+.cinta{overflow:hidden;border-block:1px solid rgba(127,243,234,.18);background:linear-gradient(90deg,rgba(25,195,184,.08),rgba(214,60,255,.08));padding:18px 0}
+.cinta-pista{display:flex;gap:34px;width:max-content;animation:cinta 32s linear infinite;align-items:center}
+.cinta span{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,42px);text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
+.cinta span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px var(--turquesa2)}
+.cinta i{font-style:normal;color:var(--magenta);font-size:18px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* ---------- videoclip ---------- */
+.videoclip{max-width:1240px;margin:0 auto;padding:130px clamp(18px,5vw,64px) 30px;display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:clamp(28px,5vw,70px);align-items:center}
+.videoclip h2{font-family:var(--display);font-weight:900;font-size:clamp(56px,8vw,120px);line-height:.85;text-transform:uppercase}
+.videoclip .lead{color:#c8dcd9;margin-top:14px;max-width:32ch}
+.vc-video{position:relative;aspect-ratio:16/9;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 40px 90px -35px rgba(25,195,184,.55)}
+.vc-video img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.vc-video:hover img{transform:scale(1.04)}
+.vc-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(238,246,244,.92);color:var(--noche);display:grid;place-items:center;font-size:28px;padding-left:5px;box-shadow:0 0 0 0 rgba(238,246,244,.5);animation:latido 2.2s infinite}
+.vc-video iframe,.reproductor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reproductor{display:none;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:22px;background:#000}
+.reproductor.ver{display:block}
+
+/* grano sutil encima de todo */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- móvil ---------- */
+.solo-tactil{display:none}
+@media (hover:none){.solo-tactil{display:inline}.solo-raton{display:none}}
+.escena.parada .carrusel{animation-play-state:paused}
+@media (max-width:760px){
+  /* paneles: texto abajo, la cara libre */
+  .panel{place-items:end center}
+  .panel::after{background:linear-gradient(180deg,rgba(6,18,21,.15) 0,rgba(6,18,21,.1) 35%,rgba(6,18,21,.92) 72%)}
+  .panel .caja{padding-bottom:92px}
+  .panel h3{font-size:clamp(54px,15vw,90px)}
+  .panel p{font-size:16px}
+  /* cabina: el marco cabe entero en pantalla */
+  .cabina{padding:90px 18px}
+  .marco{width:min(100%,calc(72vh * 9 / 16));max-height:none}
+  .disco{width:52%}
+  /* galería más grande y sin hueco */
+  .galeria{padding:90px 0 110px}
+  .escena{height:440px;margin-top:20px}
+  .carrusel{width:46vw}
+  /* nombre final en una línea */
+  .nombre{font-size:18.5vw;white-space:nowrap}
+  .contratar{padding-top:90px}
+  .contratar .acciones{margin-top:-10vw}
+  footer{flex-direction:column;gap:6px}
+  .videoclip{grid-template-columns:1fr;padding-top:90px}
+  .vc-play{width:66px;height:66px;margin:-33px 0 0 -33px;font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="logo" href="#inicio">JUAN <b>MELOV</b></a>
+  <nav>
+    <a href="#que-hace">Qué hace</a>
+    <a href="#cabina">Escucha</a>
+    <a href="#donde">Dónde</a>
+    <a class="boton" href="#contratar">Contratar</a>
+  </nav>
+</header>
+
+<main>
+<!-- 1. Portada: la palabra queda entre el fondo y Juan -->
+<section class="portada" id="inicio">
+  <div class="fijo">
+    <img class="capa fondo" src="fotos/botanico.jpg" alt="">
+    <div class="tinte"></div>
+    <div class="palabra" id="palabra" aria-hidden="true">MELOV</div>
+    <img class="frente" id="frente" src="fotos/juan_recorte2.png" alt="Juan Melov tocando el saxo en Noches del Botánico">
+    <div class="texto">
+      <span class="etiqueta">DJ · Saxo en directo</span>
+      <h1>Pincha y toca el saxo a la vez</h1>
+      <p>Sesiones con saxo en directo para bodas, eventos y fiestas. Residente en Noches del Botánico.</p>
+      <div class="acciones">
+        <a class="boton" href="#contratar">Pedir fecha</a>
+        <a class="boton fantasma" href="#cabina">Escuchar</a>
+      </div>
+    </div>
+    <div class="baja">Baja <i></i></div>
+  </div>
+</section>
+
+<!-- Cinta de palabras -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista">
+  <span>DJ</span><i>✦</i><span>Saxo en directo</span><i>✦</i><span>Bodas</span><i>✦</i><span>House</span><i>✦</i><span>Afro</span><i>✦</i><span>Remember</span><i>✦</i><span>Noches del Botánico</span><i>✦</i>
+  <span>DJ</span><i>✦</i><span>Saxo en directo</span><i>✦</i><span>Bodas</span><i>✦</i><span>House</span><i>✦</i><span>Afro</span><i>✦</i><span>Remember</span><i>✦</i><span>Noches del Botánico</span><i>✦</i>
+</div></div>
+
+<!-- 3. Recorrido horizontal -->
+<section class="recorrido" id="que-hace">
+  <div class="fijo">
+    <div class="pista" id="pista">
+      <article class="panel"><img src="fotos/byn.jpg" alt="" loading="lazy">
+        <div class="caja"><span class="etiqueta">Directo</span><h3>Saxo<br><em>en vivo</em></h3><p>Melodías que la gente reconoce y solos que no se esperan, tocados encima de la música.</p></div></article>
+      <article class="panel"><img src="fotos/fuente.jpg" alt="" loading="lazy">
+        <div class="caja"><span class="etiqueta">Bodas</span><h3>Del cóctel<br><em>al último baile</em></h3><p>Saxo tranquilo para el aperitivo y sesión completa cuando toca bailar. Una sola persona para toda la noche.</p></div></article>
+      <article class="panel"><img src="fotos/botanico.jpg" alt="" loading="lazy">
+        <div class="caja"><span class="etiqueta">Eventos</span><h3>Festivales<br><em>y salas</em></h3><p>Residente en Noches del Botánico. Fiestas de empresa, terrazas y eventos privados.</p></div></article>
+    </div>
+    <div class="linea"><i id="lineaRecorrido"></i></div>
+    <div class="puntos" id="puntosRecorrido">1 / 3</div>
+  </div>
+</section>
+
+<!-- Videoclip -->
+<section class="videoclip" aria-label="Videoclip">
+  <div class="vc-texto">
+    <span class="etiqueta">Videoclip oficial</span>
+    <h2>La Sierra</h2>
+    <p class="lead">Su tema propio, con saxo y producción suya. Dale al play.</p>
+  </div>
+  <button class="vc-video" data-yt="zv0DuVoazKk" aria-label="Ver el videoclip La Sierra">
+    <img src="fotos/fuente.jpg" alt="" loading="lazy">
+    <span class="vc-play">▶</span>
+  </button>
+</section>
+
+<!-- 4. Cabina con zoom al pinchar -->
+<section class="cabina" id="cabina">
+  <div>
+    <span class="etiqueta">Pincha en los puntos</span>
+    <h2>Entra en la cabina</h2>
+    <p class="lead">Toca el plato para escuchar «Ritmo de bolsillo», o el saxo para ver qué suena en una sesión.</p>
+  </div>
+  <div class="marco" id="marco">
+    <div class="zoom" id="zoom"><img src="fotos/cabina.jpg" alt="Juan Melov con el saxo detrás de la mesa de DJ"></div>
+    <button class="punto" style="left:57%;top:80%" data-ir="musica" aria-label="Escuchar"><span>Escuchar</span></button>
+    <button class="punto" style="left:44%;top:46%" data-ir="saxo" aria-label="El saxo"><span>El saxo</span></button>
+
+    <div class="interior" id="musica" role="dialog" aria-label="Ritmo de bolsillo">
+      <button class="volver">← Volver</button>
+      <div class="disco gira" id="disco"><img src="fotos/ritmo.jpg" alt=""></div>
+      <div class="reproductor" id="reproductor"></div>
+      <h4>Ritmo de bolsillo</h4>
+      <p>Juan Melov · tema propio</p>
+      <button class="boton" id="play">▶ Escuchar el tema</button>
+    </div>
+    <div class="interior" id="saxo" role="dialog" aria-label="Qué suena">
+      <button class="volver">← Volver</button>
+      <h4>Qué suena en una sesión</h4>
+      <p>Lo adapta a cada sitio y a cada pista.</p>
+      <ul class="lista"><li>House</li><li>Afro house</li><li>Remember</li><li>Latino</li><li>Funky</li><li>Electro swing</li><li>Pop en saxo</li></ul>
+      <a class="boton" href="https://www.instagram.com/juanmelov/" target="_blank" rel="noopener">Ver sus directos</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Galería que gira -->
+<section class="galeria" aria-label="Galería">
+  <span class="etiqueta">En directo</span>
+  <h2>Así se vive</h2>
+  <p class="lead"><span class="solo-raton">Pasa el ratón para pararla</span><span class="solo-tactil">Toca para pararla</span></p>
+  <div class="escena"><div class="carrusel" id="carrusel"></div></div>
+  <div class="suelo"></div>
+</section>
+
+<!-- 6. Dónde -->
+<section class="fechas" id="donde">
+  <span class="etiqueta">Dónde tocar</span>
+  <h2>Dónde le vas a ver</h2>
+  <div class="filas">
+    <div class="fila"><span class="cuando">Verano</span><span class="que">Noches del Botánico<small>DJ residente · Madrid</small></span><span class="chip">Residente</span></div>
+    <div class="fila"><span class="cuando">Todo el año</span><span class="que">Bodas<small>Cóctel con saxo y sesión para el baile</small></span><span class="chip">Bajo reserva</span></div>
+    <div class="fila"><span class="cuando">Todo el año</span><span class="que">Empresas y eventos privados<small>Cenas, presentaciones y fiestas</small></span><span class="chip">Bajo reserva</span></div>
+  </div>
+</section>
+
+<!-- 7. Contratar, con el nombre reflejado como en el agua -->
+<section class="contratar" id="contratar">
+  <span class="etiqueta">Contratar</span>
+  <p class="lead">Cuéntale la fecha y el sitio, y te dice si está libre.</p>
+  <div class="nombre" aria-hidden="true">JUAN MELOV</div>
+  <div class="nombre reflejo" aria-hidden="true">JUAN MELOV</div>
+  <div class="acciones">
+    <a class="boton" href="https://www.instagram.com/juanmelov/" target="_blank" rel="noopener">Escribir por Instagram</a>
+    <a class="boton fantasma" href="#" onclick="alert('Aquí irá su WhatsApp o su correo');return false">WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Juan Melov</span>
+  <span>Demo · web hecha por Carlos</span>
+</footer>
+
+<script>
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const suave = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function progresoDe(sec){ const r=sec.getBoundingClientRect(); return clamp(-r.top/(r.height-innerHeight)); }
+
+/* barra */
+const barra=document.getElementById('barra');
+
+/* 1. portada */
+const portada=document.querySelector('.portada'), palabra=document.getElementById('palabra'), frente=document.getElementById('frente');
+
+/* 3. recorrido horizontal: 70 % moviéndose, 30 % quieto en cada panel */
+const secRec=document.getElementById('que-hace'), pista=document.getElementById('pista'), paneles=[...pista.children], lineaRec=document.getElementById('lineaRecorrido'), puntosRec=document.getElementById('puntosRecorrido');
+function pintarRecorrido(p){
+  const n=paneles.length, tramos=n-1, k=p*tramos, i=Math.min(tramos,Math.floor(k)), f=k-i;
+  const quieto=.3, mov=i>=tramos?0:suave(clamp((f-quieto)/(1-quieto)));
+  const pos=i+mov;
+  pista.style.transform=`translate3d(${-pos*100}vw,0,0)`;
+  paneles.forEach((el,j)=>el.classList.toggle('ver', Math.abs(pos-j)<.03));
+  lineaRec.style.width=(p*100)+'%';
+  puntosRec.textContent=`${Math.round(pos)+1} / ${n}`;
+}
+
+/* bucle de scroll */
+function alBajar(){
+  barra.classList.toggle('solida', scrollY>40);
+  const pp=progresoDe(portada);
+  if(!reducido){ palabra.style.transform=`translateY(${pp*-14}vh) scale(${1+pp*.1})`; frente.style.transform=`scale(${1+pp*.08})`; }
+  pintarRecorrido(progresoDe(secRec));
+}
+addEventListener('scroll',alBajar,{passive:true});
+alBajar(); addEventListener("resize",alBajar);
+
+/* 4. cabina: zoom al punto y luego el interior */
+const marco=document.getElementById('marco'), zoom=document.getElementById('zoom');
+document.querySelectorAll('.punto').forEach(b=>b.addEventListener('click',()=>{
+  const x=b.style.left, y=b.style.top, destino=document.getElementById(b.dataset.ir);
+  zoom.style.transformOrigin=`${x} ${y}`; zoom.style.transform='scale(6)'; marco.classList.add('dentro');
+  setTimeout(()=>{ destino.classList.add('ver'); destino.querySelector('.volver').focus(); }, reducido?0:1100);
+}));
+document.querySelectorAll('.volver').forEach(b=>b.addEventListener('click',()=>{
+  b.parentElement.classList.remove('ver'); zoom.style.transform=''; marco.classList.remove('dentro'); pararRitmo();
+}));
+
+/* vídeos de YouTube: solo se cargan al pulsar (la página va más rápida) */
+function incrustar(caja, id){
+  caja.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Juan Melov en YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+const disco=document.getElementById('disco'), reproductor=document.getElementById('reproductor'), play=document.getElementById('play');
+play.addEventListener('click',()=>{ disco.style.display='none'; reproductor.classList.add('ver'); incrustar(reproductor,'wt1RaBjI9ic'); play.style.display='none'; });
+function pararRitmo(){ reproductor.innerHTML=''; reproductor.classList.remove('ver'); disco.style.display=''; play.style.display=''; }
+document.querySelectorAll('.vc-video').forEach(b=>b.addEventListener('click',()=>{ b.classList.add('sonando'); incrustar(b,b.dataset.yt); }, {once:true}));
+
+/* 5. galería */
+const fotos=['cabina','botanico','byn','fuente','noche','ritmo'];
+const carrusel=document.getElementById('carrusel');
+// el círculo se calcula con el ancho de la foto para que nunca se toquen
+const radio=n=>{ const w=carrusel.offsetWidth; return Math.round((w/2)/Math.tan(Math.PI/n) + w*.42); };
+function montarCarrusel(){
+  carrusel.innerHTML=''; const n=fotos.length, R=radio(n);
+  fotos.forEach((f,i)=>{const c=document.createElement('div');c.className='carta';c.style.transform=`rotateY(${i*360/n}deg) translateZ(${R}px)`;c.innerHTML=`<img src="fotos/${f}.jpg" alt="" loading="lazy">`;carrusel.appendChild(c)});
+}
+montarCarrusel(); addEventListener('resize',montarCarrusel);
+document.querySelector('.escena').addEventListener('click',e=>e.currentTarget.classList.toggle('parada'));
+</script>
+</body>
+</html>
